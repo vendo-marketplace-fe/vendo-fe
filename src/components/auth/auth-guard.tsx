@@ -1,5 +1,6 @@
 // src/components/auth/auth-guard.tsx
 import { Navigate, useLocation } from 'react-router-dom';
+
 import { paths } from 'src/paths';
 
 // --- Placeholder for your auth logic ---
@@ -19,7 +20,13 @@ export function AuthGuard({ children }: AuthGuardProps) {
   const location = useLocation();
 
   if (!isAuthenticated) {
-    return <Navigate to={paths.auth.login} state={{ from: location }} replace />;
+    return (
+      <Navigate
+        to={paths.auth.login}
+        state={{ from: location }}
+        replace
+      />
+    );
   }
 
   return <>{children}</>;

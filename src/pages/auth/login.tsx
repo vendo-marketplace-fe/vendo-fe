@@ -1,3 +1,3 @@
 export default function LoginPage() {
-    return <h1>Login Page</h1>;
-  }
+  return <h1 className="text-2xl font-bold text-red-500">Login Page</h1>;
+}

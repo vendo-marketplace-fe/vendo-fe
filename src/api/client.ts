@@ -1,28 +1,37 @@
-import { QueryClient, useMutation, useQuery, type DefaultError, type QueryFunction, type QueryKey, type UseMutationOptions, type UseQueryOptions } from "@tanstack/react-query";
-import axios from "axios";
+import {
+  QueryClient,
+  useMutation,
+  useQuery,
+  type DefaultError,
+  type QueryFunction,
+  type QueryKey,
+  type UseMutationOptions,
+  type UseQueryOptions,
+} from '@tanstack/react-query';
+import axios from 'axios';
 
 const client = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL,
-    timeout: import.meta.env.VITE_API_REQUEST_TIMEOUT,
-    headers: {
-      'Content-Type': 'application/json',
-    },
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: import.meta.env.VITE_API_REQUEST_TIMEOUT,
+  headers: {
+    'Content-Type': 'application/json',
+  },
 });
 
 const defaultQueryFn: QueryFunction = async ({ queryKey }) => {
-    const { data } = await client.get(queryKey[0] as string);
-    return data;
-  };
+  const { data } = await client.get(queryKey[0] as string);
+  return data;
+};
 
 const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        queryFn: defaultQueryFn,
-      },
+  defaultOptions: {
+    queries: {
+      queryFn: defaultQueryFn,
     },
-  });
-  
-  const useAPIQuery = <
+  },
+});
+
+const useAPIQuery = <
   TQueryFnData = unknown,
   TError = DefaultError,
   TData = TQueryFnData,
@@ -33,8 +42,6 @@ const queryClient = new QueryClient({
   return useQuery<TQueryFnData, TError, TData, TQueryKey>(options);
 };
 
-
-
 const useAPIMutation = <
   TData = unknown,
   TError = DefaultError,
@@ -43,7 +50,7 @@ const useAPIMutation = <
 >(
   options: Omit<UseMutationOptions<TData, TError, TVariables, TContext>, 'mutationFn'> & {
     mutationFn: UseMutationOptions<TData, TError, TVariables, TContext>['mutationFn'];
-  }
+  },
 ) => {
   return useMutation<TData, TError, TVariables, TContext>(options);
 };

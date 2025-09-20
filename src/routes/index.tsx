@@ -1,8 +1,11 @@
 // src/routes/index.tsx
-import { Suspense, lazy } from 'react';
-import { Navigate, createBrowserRouter } from 'react-router-dom';
-import RootLayout from 'src/layouts/root-layout';
+import { lazy, Suspense } from 'react';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+
 import { paths } from 'src/paths';
+
+import RootLayout from 'src/layouts/root-layout';
+
 import { authRoutes } from './auth';
 import { dashboardRoutes } from './dashboard';
 
@@ -21,7 +24,12 @@ export const router = createBrowserRouter([
       // Redirect root to dashboard
       {
         index: true,
-        element: <Navigate to={paths.dashboard} replace />,
+        element: (
+          <Navigate
+            to={paths.dashboard}
+            replace
+          />
+        ),
       },
 
       // 404 Not Found Page

@@ -1,6 +1,7 @@
 // src/routes/dashboard.tsx
-import { Suspense, lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import type { RouteObject } from 'react-router-dom';
+
 import { AuthGuard } from 'src/components/auth/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard-layout';
 
