@@ -2,14 +2,14 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 
-import { paths } from 'src/paths';
+import { paths } from '@/paths';
 
-import RootLayout from 'src/layouts/root-layout';
+import RootLayout from '@/layouts/root-layout';
 
 import { authRoutes } from './auth';
 import { dashboardRoutes } from './dashboard';
 
-const NotFoundPage = lazy(() => import('src/pages/errors/not-found.tsx'));
+const NotFoundPage = lazy(() => import('@/pages/errors/not-found.tsx'));
 
 export const router = createBrowserRouter([
   {

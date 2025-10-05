@@ -1,7 +1,7 @@
 // src/components/auth/auth-guard.tsx
 import { Navigate, useLocation } from 'react-router-dom';
 
-import { paths } from 'src/paths';
+import { paths } from '@/paths';
 
 // --- Placeholder for your auth logic ---
 // TODO: Replace this with your actual authentication hook or state management logic.

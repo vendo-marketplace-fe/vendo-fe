@@ -1,12 +1,12 @@
+import AuthLayout from '@/layouts/auth-layout';
+import { paths } from '@/paths';
 import { lazy, Suspense } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
-import { paths } from 'src/paths';
 
-import AuthLayout from 'src/layouts/auth-layout';
 
 // Use React.lazy for code-splitting pages
-const LoginPage = lazy(() => import('src/pages/auth/login.tsx'));
+const LoginPage = lazy(() => import('@/pages/auth/login.tsx'));
 
 export const authRoutes: RouteObject[] = [
   {

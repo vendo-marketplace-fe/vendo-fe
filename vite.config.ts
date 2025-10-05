@@ -35,6 +35,10 @@ export default defineConfig({
         replacement: path.join(process.cwd(), 'node_modules/$1'),
       },
       {
+        find: '@',
+        replacement: path.resolve(__dirname, './src'),
+      },
+      {
         find: 'src',
         replacement: path.resolve(__dirname, './src'),
       },

@@ -2,10 +2,10 @@
 import { lazy, Suspense } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
-import { AuthGuard } from 'src/components/auth/auth-guard';
-import DashboardLayout from 'src/layouts/dashboard-layout';
+import { AuthGuard } from '@/components/auth/auth-guard';
+import DashboardLayout from '@/layouts/dashboard-layout';
 
-const DashboardOverviewPage = lazy(() => import('src/pages/dashboard/overview.tsx'));
+const DashboardOverviewPage = lazy(() => import('@/pages/dashboard/overview.tsx'));
 
 export const dashboardRoutes: RouteObject[] = [
   {
